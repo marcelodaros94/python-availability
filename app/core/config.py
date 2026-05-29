@@ -5,11 +5,15 @@ class Settings(BaseSettings):
     app_name: str = "Local Availability API"
     app_env: str = "local"
 
+    api_v1_prefix: str = "/api/v1"
+
     db_host: str = "localhost"
     db_port: int = 5432
-    db_name: str = 'local_availability'
-    db_user: str = 'local_user'
-    db_password: str = 'local_password'
+    db_name: str
+    db_user: str
+    db_password: str
+
+    frontend_url: str = "http://localhost:4200"
 
     @property
     def database_url(self) -> str:
